@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkHub — Official Downloads &amp; Streaming</title>
+<style>
+  :root{
+    --bg: #0F1115;
+    --panel: #171A21;
+    --panel-2: #1E222B;
+    --line: #2A2F3A;
+    --text: #EDEFF3;
+    --muted: #8A90A0;
+    --accent: #4EE1A0;
+    --accent-2: #FFC24B;
+    --accent-3: #6C8CFF;
+    --radius: 10px;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(78,225,160,0.08), transparent),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(108,140,255,0.07), transparent),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    min-height:100vh;
+    line-height:1.5;
+  }
+
+  /* ===== Header ===== */
+  header{
+    padding:56px 24px 40px;
+    max-width:1120px;
+    margin:0 auto;
+    border-bottom:1px solid var(--line);
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px;height:8px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 10px var(--accent);
+  }
+
+  h1{
+    font-size:clamp(32px, 5vw, 54px);
+    font-weight:800;
+    letter-spacing:-0.03em;
+    line-height:1.05;
+    max-width:720px;
+  }
+  h1 span{ color:var(--muted); font-weight:400; }
+
+  .sub{
+    margin-top:16px;
+    color:var(--muted);
+    max-width:560px;
+    font-size:15px;
+  }
+
+  .stats{
+    display:flex;
+    gap:32px;
+    margin-top:32px;
+    flex-wrap:wrap;
+  }
+  .stat b{
+    display:block;
+    font-family:var(--mono);
+    font-size:22px;
+    color:var(--text);
+  }
+  .stat span{
+    font-size:12px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+
+  /* ===== Search ===== */
+  .searchwrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:28px 24px 0;
+  }
+  .searchbox{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 18px;
+    max-width:520px;
+  }
+  .searchbox input{
+    background:none;
+    border:none;
+    outline:none;
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:14px;
+    width:100%;
+  }
+  .searchbox input::placeholder{ color:var(--muted); }
+  .searchbox svg{ flex-shrink:0; opacity:0.6; }
+
+  /* ===== Nav pills ===== */
+  .catnav{
+    max-width:1120px;
+    margin:0 auto;
+    padding:20px 24px 0;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .catnav button{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.04em;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    color:var(--muted);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .catnav button:hover{ color:var(--text); border-color:#3a4152; }
+  .catnav button.active{
+    background:var(--accent);
+    color:#08110C;
+    border-color:var(--accent);
+    font-weight:700;
+  }
+
+  /* ===== Sections ===== */
+  main{ max-width:1120px; margin:0 auto; padding:48px 24px 80px; }
+
+  .section{ margin-bottom:56px; }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:20px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--line);
+  }
+  .section-head h2{
+    font-size:20px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-head .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--muted);
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    padding:3px 9px;
+    border-radius:6px;
+  }
+  .section-head .count{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+    gap:14px;
+  }
+
+  .card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    text-decoration:none;
+    color:var(--text);
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .card:hover{
+    transform:translateY(-2px);
+    border-color:var(--accent);
+    background:var(--panel-2);
+  }
+  .card:hover .goarrow{ transform:translateX(3px); opacity:1; }
+
+  .icon{
+    width:42px;height:42px;
+    border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;
+    font-size:16px;
+    flex-shrink:0;
+  }
+
+  .cardbody{ flex:1; min-width:0; }
+  .cardbody .name{ font-weight:700; font-size:14.5px; }
+  .cardbody .desc{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:2px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .official{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    font-family:var(--mono);
+    font-size:10px;
+    color:var(--accent);
+    margin-top:6px;
+  }
+  .official::before{ content:"✓"; }
+
+  .goarrow{
+    opacity:0.3;
+    transition:all .15s ease;
+    flex-shrink:0;
+  }
+
+  /* icon color variants */
+  .ic-1{ background:rgba(108,140,255,0.15); color:var(--accent-3); }
+  .ic-2{ background:rgba(78,225,160,0.15); color:var(--accent); }
+  .ic-3{ background:rgba(255,194,75,0.15); color:var(--accent-2); }
+  .ic-4{ background:rgba(255,107,107,0.15); color:#FF6B6B; }
+
+  /* ===== Notice ===== */
+  .notice{
+    max-width:1120px;
+    margin:0 auto 40px;
+    padding:0 24px;
+  }
+  .notice-box{
+    background:rgba(255,194,75,0.06);
+    border:1px solid rgba(255,194,75,0.25);
+    border-radius:var(--radius);
+    padding:16px 18px;
+    font-size:13px;
+    color:#D9C48F;
+    display:flex;
+    gap:12px;
+  }
+  .notice-box b{ color:var(--accent-2); }
+
+  /* ===== Footer ===== */
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px 24px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    font-family:var(--mono);
+  }
+
+  @media (max-width:600px){
+    .grid{ grid-template-columns:1fr; }
+    header{ padding:40px 18px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Link Directory · Live</div>
+  <h1>Ek jagah, <span>sab official links.</span></h1>
+  <p class="sub">Games, software, aur legal streaming ke liye seedhe official source ka link. Click karo, original website par pahunch jao — koi pirated ya cracked link nahi.</p>
+  <div class="stats">
+    <div class="stat"><b>18</b><span>Total Links</span></div>
+    <div class="stat"><b>4</b><span>Categories</span></div>
+    <div class="stat"><b>100%</b><span>Official Sources</span></div>
+  </div>
+</header>
+
+<div class="searchwrap">
+  <div class="searchbox">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="searchInput" placeholder="Link dhoondo... (jaise: Steam, Chrome, Windows)">
+  </div>
+</div>
+
+<div class="catnav" id="catNav">
+  <button class="active" data-cat="all">Sab</button>
+  <button data-cat="games">Games</button>
+  <button data-cat="software">Software</button>
+  <button data-cat="microsoft">Microsoft</button>
+  <button data-cat="streaming">Streaming</button>
+  <button data-cat="search">Search Engines</button>
+</div>
+
+<main>
+
+  <div class="notice">
+    <div class="notice-box">
+      <span>⚠</span>
+      <span><b>Note:</b> Yahan sirf official / legal links honge — koi pirated software, cracked games, ya illegal streaming site shamil nahi. Naye links add karne ke liye neeche diye gaye code section (LINKS array) mein entry add karein.</span>
+    </div>
+  </div>
+
+  <section class="section" data-section="games">
+    <div class="section-head">
+      <h2>🎮 Games <span class="tag">Official Stores</span></h2>
+      <span class="count">5 links</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://store.steampowered.com" target="_blank" rel="noopener">
+        <div class="icon ic-1">S</div>
+        <div class="cardbody">
+          <div class="name">Steam</div>
+          <div class="desc">Sabse bada PC gaming platform</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://store.epicgames.com" target="_blank" rel="noopener">
+        <div class="icon ic-1">E</div>
+        <div class="cardbody">
+          <div class="name">Epic Games Store</div>
+          <div class="desc">Free weekly games + store</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://itch.io" target="_blank" rel="noopener">
+        <div class="icon ic-1">I</div>
+        <div class="cardbody">
+          <div class="name">itch.io</div>
+          <div class="desc">Indie games, kaafi free titles</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://www.gog.com" target="_blank" rel="noopener">
+        <div class="icon ic-1">G</div>
+        <div class="cardbody">
+          <div class="name">GOG.com</div>
+          <div class="desc">DRM-free classic aur naye games</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://play.google.com/store/games" target="_blank" rel="noopener">
+        <div class="icon ic-1">P</div>
+        <div class="cardbody">
+          <div class="name">Google Play Games</div>
+          <div class="desc">Android games official store</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" data-section="software">
+    <div class="section-head">
+      <h2>💻 Software <span class="tag">Downloads</span></h2>
+      <span class="count">4 links</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://www.google.com/chrome" target="_blank" rel="noopener">
+        <div class="icon ic-2">C</div>
+        <div class="cardbody">
+          <div class="name">Google Chrome</div>
+          <div class="desc">Web browser — official download</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://www.mozilla.org/firefox" target="_blank" rel="noopener">
+        <div class="icon ic-2">F</div>
+        <div class="cardbody">
+          <div class="name">Mozilla Firefox</div>
+          <div class="desc">Privacy-focused browser</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://www.videolan.org/vlc" target="_blank" rel="noopener">
+        <div class="icon ic-2">V</div>
+        <div class="cardbody">
+          <div class="name">VLC Media Player</div>
+          <div class="desc">Free video/audio player</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://get.adobe.com/reader" target="_blank" rel="noopener">
+        <div class="icon ic-2">A</div>
+        <div class="cardbody">
+          <div class="name">Adobe Acrobat Reader</div>
+          <div class="desc">PDF reader — official</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" data-section="microsoft">
+    <div class="section-head">
+      <h2>🪟 Microsoft <span class="tag">Official</span></h2>
+      <span class="count">4 links</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener">
+        <div class="icon ic-3">W</div>
+        <div class="cardbody">
+          <div class="name">Windows 11</div>
+          <div class="desc">Official download/upgrade tool</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://www.microsoft.com/microsoft-365" target="_blank" rel="noopener">
+        <div class="icon ic-3">O</div>
+        <div class="cardbody">
+          <div class="name">Microsoft 365 / Office</div>
+          <div class="desc">Word, Excel, PowerPoint</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://www.xbox.com/en-us/xbox-game-pass" target="_blank" rel="noopener">
+        <div class="icon ic-3">X</div>
+        <div class="cardbody">
+          <div class="name">Xbox Game Pass</div>
+          <div class="desc">PC + console games subscription</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://www.microsoft.com/store/apps" target="_blank" rel="noopener">
+        <div class="icon ic-3">M</div>
+        <div class="cardbody">
+          <div class="name">Microsoft Store</div>
+          <div class="desc">Apps aur games official store</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" data-section="streaming">
+    <div class="section-head">
+      <h2>🎬 Streaming <span class="tag">Legal Only</span></h2>
+      <span class="count">3 links</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://www.netflix.com" target="_blank" rel="noopener">
+        <div class="icon ic-4">N</div>
+        <div class="cardbody">
+          <div class="name">Netflix</div>
+          <div class="desc">Movies aur shows — legal</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://www.youtube.com" target="_blank" rel="noopener">
+        <div class="icon ic-4">Y</div>
+        <div class="cardbody">
+          <div class="name">YouTube</div>
+          <div class="desc">Free videos, official rentals</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://www.primevideo.com" target="_blank" rel="noopener">
+        <div class="icon ic-4">P</div>
+        <div class="cardbody">
+          <div class="name">Prime Video</div>
+          <div class="desc">Amazon ka legal streaming</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" data-section="search">
+    <div class="section-head">
+      <h2>🔍 Search Engines</h2>
+      <span class="count">2 links</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://www.google.com" target="_blank" rel="noopener">
+        <div class="icon ic-1">G</div>
+        <div class="cardbody">
+          <div class="name">Google</div>
+          <div class="desc">Sabse popular search engine</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a class="card" href="https://www.bing.com" target="_blank" rel="noopener">
+        <div class="icon ic-1">B</div>
+        <div class="cardbody">
+          <div class="name">Bing</div>
+          <div class="desc">Microsoft ka search engine</div>
+          <div class="official">Official</div>
+        </div>
+        <svg class="goarrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  LinkHub — Sirf official aur legal sources ke links · Apni marzi se naye links add karein
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('#catNav button');
+  const sections = document.querySelectorAll('.section');
+  const searchInput = document.getElementById('searchInput');
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      buttons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      sections.forEach(sec=>{
+        sec.style.display = (cat==='all' || sec.dataset.section===cat) ? '' : 'none';
+      });
+      searchInput.value = '';
+      document.querySelectorAll('.card').forEach(c=>c.style.display='');
+    });
+  });
+
+  searchInput.addEventListener('input', (e)=>{
+    const q = e.target.value.trim().toLowerCase();
+    buttons.forEach(b=>b.classList.remove('active'));
+    buttons[0].classList.add('active');
+    sections.forEach(sec=>{
+      let anyVisible = false;
+      sec.querySelectorAll('.card').forEach(card=>{
+        const name = card.querySelector('.name').textContent.toLowerCase();
+        const desc = card.querySelector('.desc').textContent.toLowerCase();
+        const match = name.includes(q) || desc.includes(q);
+        card.style.display = match ? '' : 'none';
+        if(match) anyVisible = true;
+      });
+      sec.style.display = (q==='' || anyVisible) ? '' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
